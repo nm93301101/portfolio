@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技術能力 | Mars — C# 設備軟體專家</title>
+<meta name="description" content="AI 視覺整合、SECS/GEM 標準通訊、設備控制與 HMI — 三大核心技術能力。">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">MARS<span>Industrial Automation & AI Vision</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="tech.html" class="active">技術能力</a></li>
+      <li><a href="services.html">服務項目</a></li>
+      <li><a href="about.html">關於我</a></li>
+      <li><a href="contact.html">聯絡</a></li>
+    </ul>
+    <button class="nav-hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main class="page page-enter">
+  <section>
+    <div class="section-inner">
+      <div class="section-tag reveal">// TECHNICAL CAPABILITIES</div>
+      <h2 class="section-title reveal">技術能力</h2>
+      <p class="section-subtitle reveal">橫跨設備控制、標準通訊與 AI 視覺三大領域，提供從底層 Driver 到上層應用的完整解決方案。</p>
+
+      <div class="tech-grid">
+        <div class="tech-card reveal reveal-delay-1">
+          <div class="tech-icon">🔬</div>
+          <h3>AI 視覺整合</h3>
+          <p>基於 YOLO 深度學習模型，實現晶圓 OCR 刻號辨識、FOUP Slot Mapping、瑕疵檢測等工業視覺應用。支援即時推論與邊緣運算部署。</p>
+          <div class="tech-tags">
+            <span class="tech-tag">YOLOv8</span>
+            <span class="tech-tag">OpenCV</span>
+            <span class="tech-tag">ONNX Runtime</span>
+            <span class="tech-tag">OCR</span>
+          </div>
+        </div>
+        <div class="tech-card reveal reveal-delay-2">
+          <div class="tech-icon">📡</div>
+          <h3>SECS/GEM 標準通訊</h3>
+          <p>符合 SEMI E5/E30/E37 國際標準的通訊協定開發。完整實作 Host-Equipment 連線管理、狀態機控制、事件報告與遠端命令。</p>
+          <div class="tech-tags">
+            <span class="tech-tag">SEMI E5</span>
+            <span class="tech-tag">SEMI E30</span>
+            <span class="tech-tag">SEMI E37</span>
+            <span class="tech-tag">HSMS</span>
+          </div>
+        </div>
+        <div class="tech-card reveal reveal-delay-3">
+          <div class="tech-icon">⚙️</div>
+          <h3>設備控制與 HMI</h3>
+          <p>使用 C# WPF/WinForms 開發高效能人機介面，整合 PLC 通訊（Modbus/EtherCAT）、多執行緒非阻塞控制邏輯與即時數據監控。</p>
+          <div class="tech-tags">
+            <span class="tech-tag">WPF MVVM</span>
+            <span class="tech-tag">Modbus</span>
+            <span class="tech-tag">EtherCAT</span>
+            <span class="tech-tag">Multi-Thread</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Architecture Diagram -->
+      <div class="arch-diagram reveal">
+        <h3>系統分層架構 — SYSTEM ARCHITECTURE</h3>
+        <div class="arch-layers">
+          <div class="arch-layer presentation">
+            <span class="arch-layer-name">PRESENTATION</span>
+            <span class="arch-layer-desc">使用者介面層 — HMI 監控與操作</span>
+            <div class="arch-layer-techs"><span>WPF</span><span>MVVM</span><span>Dark UI</span></div>
+          </div>
+          <div class="arch-arrows"><svg width="20" height="16"><path d="M10 0 L10 16 M5 11 L10 16 L15 11" fill="none" stroke="rgba(0,255,136,0.3)" stroke-width="1.5"/></svg></div>
+          <div class="arch-layer logic">
+            <span class="arch-layer-name">BUSINESS LOGIC</span>
+            <span class="arch-layer-desc">狀態機、排程引擎、流程控制</span>
+            <div class="arch-layer-techs"><span>State Machine</span><span>Scheduler</span><span>Recipe</span></div>
+          </div>
+          <div class="arch-arrows"><svg width="20" height="16"><path d="M10 0 L10 16 M5 11 L10 16 L15 11" fill="none" stroke="rgba(0,255,136,0.3)" stroke-width="1.5"/></svg></div>
+          <div class="arch-layer driver">
+            <span class="arch-layer-name">DRIVER / ADAPTER</span>
+            <span class="arch-layer-desc">通訊協定層 — 設備驅動與 AI 模型接口</span>
+            <div class="arch-layer-techs"><span>SECS/GEM</span><span>Modbus</span><span>YOLO</span><span>ONNX</span></div>
+          </div>
+          <div class="arch-arrows"><svg width="20" height="16"><path d="M10 0 L10 16 M5 11 L10 16 L15 11" fill="none" stroke="rgba(0,255,136,0.3)" stroke-width="1.5"/></svg></div>
+          <div class="arch-layer hardware">
+            <span class="arch-layer-name">HARDWARE</span>
+            <span class="arch-layer-desc">PLC、Robot、Camera、Sensor</span>
+            <div class="arch-layer-techs"><span>PLC</span><span>IO</span><span>Camera</span><span>Motion</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECS/GEM Flow Diagram -->
+      <div class="arch-diagram reveal" style="margin-top:2rem;">
+        <h3>SECS/GEM 連線流程 — COMMUNICATION FLOW</h3>
+        <div style="display:flex;gap:2rem;align-items:flex-start;flex-wrap:wrap;">
+          <div style="flex:1;min-width:280px;">
+            <svg viewBox="0 0 420 300" style="width:100%;">
+              <defs>
+                <marker id="arrowG" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+                  <path d="M0,0 L8,3 L0,6" fill="rgba(0,255,136,0.6)"/>
+                </marker>
+                <marker id="arrowB" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+                  <path d="M0,0 L8,3 L0,6" fill="rgba(0,170,255,0.6)"/>
+                </marker>
+              </defs>
+              <!-- Host -->
+              <rect x="20" y="20" width="120" height="40" rx="4" fill="rgba(0,170,255,0.1)" stroke="rgba(0,170,255,0.4)" stroke-width="1.5"/>
+              <text x="80" y="44" text-anchor="middle" fill="#00aaff" font-family="Orbitron" font-size="9" font-weight="700">HOST (CIM)</text>
+              <!-- Equipment -->
+              <rect x="280" y="20" width="120" height="40" rx="4" fill="rgba(0,255,136,0.1)" stroke="rgba(0,255,136,0.4)" stroke-width="1.5"/>
+              <text x="340" y="44" text-anchor="middle" fill="#00ff88" font-family="Orbitron" font-size="9" font-weight="700">EQUIPMENT</text>
+              <!-- Arrows & Messages -->
+              <line x1="140" y1="80" x2="280" y2="80" stroke="rgba(0,170,255,0.5)" stroke-width="1" marker-end="url(#arrowB)"/>
+              <text x="210" y="75" text-anchor="middle" fill="#00aaff" font-family="JetBrains Mono" font-size="8">S1F13 Establish Comm</text>
+              <line x1="280" y1="100" x2="140" y2="100" stroke="rgba(0,255,136,0.5)" stroke-width="1" marker-end="url(#arrowG)"/>
+              <text x="210" y="95" text-anchor="middle" fill="#00ff88" font-family="JetBrains Mono" font-size="8">S1F14 Comm Ack</text>
+              <line x1="140" y1="135" x2="280" y2="135" stroke="rgba(0,170,255,0.5)" stroke-width="1" marker-end="url(#arrowB)"/>
+              <text x="210" y="130" text-anchor="middle" fill="#00aaff" font-family="JetBrains Mono" font-size="8">S1F1 Are You There</text>
+              <line x1="280" y1="155" x2="140" y2="155" stroke="rgba(0,255,136,0.5)" stroke-width="1" marker-end="url(#arrowG)"/>
+              <text x="210" y="150" text-anchor="middle" fill="#00ff88" font-family="JetBrains Mono" font-size="8">S1F2 On Line Data</text>
+              <line x1="140" y1="190" x2="280" y2="190" stroke="rgba(0,170,255,0.5)" stroke-width="1" marker-end="url(#arrowB)"/>
+              <text x="210" y="185" text-anchor="middle" fill="#00aaff" font-family="JetBrains Mono" font-size="8">S2F41 Remote Command</text>
+              <line x1="280" y1="210" x2="140" y2="210" stroke="rgba(0,255,136,0.5)" stroke-width="1" marker-end="url(#arrowG)"/>
+              <text x="210" y="205" text-anchor="middle" fill="#00ff88" font-family="JetBrains Mono" font-size="8">S2F42 HCACK</text>
+              <line x1="280" y1="245" x2="140" y2="245" stroke="rgba(0,255,136,0.5)" stroke-width="1" marker-end="url(#arrowG)"/>
+              <text x="210" y="240" text-anchor="middle" fill="#00ff88" font-family="JetBrains Mono" font-size="8">S6F11 Event Report</text>
+              <line x1="140" y1="265" x2="280" y2="265" stroke="rgba(0,170,255,0.5)" stroke-width="1" marker-end="url(#arrowB)"/>
+              <text x="210" y="260" text-anchor="middle" fill="#00aaff" font-family="JetBrains Mono" font-size="8">S6F12 Event Ack</text>
+            </svg>
+          </div>
+          <div style="flex:1;min-width:250px;">
+            <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);letter-spacing:1px;margin-bottom:0.8rem;">STATE MACHINE MODEL</div>
+            <div style="display:flex;flex-direction:column;gap:0.5rem;">
+              <div style="padding:0.6rem 1rem;background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.2);border-radius:4px;">
+                <div style="font-family:var(--font-display);font-size:0.7rem;color:var(--neon-green);letter-spacing:1px;">COMMUNICATION STATE</div>
+                <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-secondary);margin-top:0.3rem;">DISABLED → ENABLED → COMMUNICATING</div>
+              </div>
+              <div style="padding:0.6rem 1rem;background:rgba(0,170,255,0.08);border:1px solid rgba(0,170,255,0.2);border-radius:4px;">
+                <div style="font-family:var(--font-display);font-size:0.7rem;color:var(--neon-blue);letter-spacing:1px;">CONTROL STATE</div>
+                <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-secondary);margin-top:0.3rem;">OFFLINE → ONLINE-LOCAL → ONLINE-REMOTE</div>
+              </div>
+              <div style="padding:0.6rem 1rem;background:rgba(255,200,0,0.08);border:1px solid rgba(255,200,0,0.2);border-radius:4px;">
+                <div style="font-family:var(--font-display);font-size:0.7rem;color:#ffc800;letter-spacing:1px;">PROCESS STATE</div>
+                <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-secondary);margin-top:0.3rem;">IDLE → SETUP → EXECUTING → COMPLETE</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Mars — Industrial Automation & AI Vision. Built with precision.</p>
+</footer>
+
+<script src="shared.js"></script>
+</body>
+</html>

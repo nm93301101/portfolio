@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>服務項目 | Mars — C# 設備軟體專家</title>
+<meta name="description" content="客製化 HMI 設計、SECS/GEM 通訊導入、YOLO AI 視覺整合、Legacy 設備數位轉型。">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">MARS<span>Industrial Automation & AI Vision</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="tech.html">技術能力</a></li>
+      <li><a href="services.html" class="active">服務項目</a></li>
+      <li><a href="about.html">關於我</a></li>
+      <li><a href="contact.html">聯絡</a></li>
+    </ul>
+    <button class="nav-hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main class="page page-enter">
+  <section>
+    <div class="section-inner">
+      <div class="section-tag reveal">// SERVICE CATALOG</div>
+      <h2 class="section-title reveal">服務項目</h2>
+      <p class="section-subtitle reveal">針對半導體設備商與系統整合商，提供以下專業開發服務。</p>
+
+      <div class="services-grid">
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-num">01</div>
+          <div>
+            <h3>客製化 HMI 設計與開發</h3>
+            <p>以 C# WPF 打造符合廠務需求的暗色系監控介面。支援即時數據顯示、多語言、權限管理與操作紀錄追蹤。</p>
+            <div class="tech-tags" style="margin-top:1rem;">
+              <span class="tech-tag">WPF</span>
+              <span class="tech-tag">MVVM</span>
+              <span class="tech-tag">Dark Theme</span>
+              <span class="tech-tag">Real-time</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-num">02</div>
+          <div>
+            <h3>SECS/GEM 通訊協定導入</h3>
+            <p>從零建置或升級既有設備的 SEMI 標準通訊模組。涵蓋 HSMS 連線、狀態機管理、事件/報告定義與 Host 端整合測試。</p>
+            <div class="tech-tags" style="margin-top:1rem;">
+              <span class="tech-tag">SEMI E5</span>
+              <span class="tech-tag">SEMI E30</span>
+              <span class="tech-tag">HSMS</span>
+              <span class="tech-tag">GEM300</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-num">03</div>
+          <div>
+            <h3>YOLO AI 視覺方案整合</h3>
+            <p>將 YOLO 深度學習模型整合至設備端，實現瑕疵檢測、OCR 刻號辨識、Slot Mapping 等自動化視覺判定功能。</p>
+            <div class="tech-tags" style="margin-top:1rem;">
+              <span class="tech-tag">YOLOv8</span>
+              <span class="tech-tag">ONNX</span>
+              <span class="tech-tag">OpenCV</span>
+              <span class="tech-tag">Edge AI</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-card reveal reveal-delay-4">
+          <div class="service-num">04</div>
+          <div>
+            <h3>Legacy 設備數位轉型</h3>
+            <p>協助舊型設備導入現代化軟體架構，包含通訊協定升級、UI 改版、數據上雲端及遠端監控功能擴充。</p>
+            <div class="tech-tags" style="margin-top:1rem;">
+              <span class="tech-tag">Modernization</span>
+              <span class="tech-tag">Cloud</span>
+              <span class="tech-tag">Remote</span>
+              <span class="tech-tag">Upgrade</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Process Flow -->
+      <div class="arch-diagram reveal" style="margin-top:3rem;">
+        <h3>合作流程 — WORKFLOW</h3>
+        <div style="display:flex;gap:0;align-items:stretch;flex-wrap:wrap;justify-content:center;">
+          <div style="flex:1;min-width:150px;padding:1.5rem;text-align:center;border-right:1px solid var(--border-color);">
+            <div style="font-family:var(--font-display);font-size:1.5rem;color:rgba(0,255,136,0.2);font-weight:900;">01</div>
+            <div style="font-family:var(--font-display);font-size:0.75rem;color:var(--neon-green);letter-spacing:1px;margin:0.5rem 0;">需求訪談</div>
+            <div style="font-size:0.75rem;color:var(--text-secondary);">了解設備規格、通訊需求與預期目標</div>
+          </div>
+          <div style="flex:1;min-width:150px;padding:1.5rem;text-align:center;border-right:1px solid var(--border-color);">
+            <div style="font-family:var(--font-display);font-size:1.5rem;color:rgba(0,255,136,0.2);font-weight:900;">02</div>
+            <div style="font-family:var(--font-display);font-size:0.75rem;color:var(--neon-green);letter-spacing:1px;margin:0.5rem 0;">架構設計</div>
+            <div style="font-size:0.75rem;color:var(--text-secondary);">制定軟體架構、模組規格與開發時程</div>
+          </div>
+          <div style="flex:1;min-width:150px;padding:1.5rem;text-align:center;border-right:1px solid var(--border-color);">
+            <div style="font-family:var(--font-display);font-size:1.5rem;color:rgba(0,255,136,0.2);font-weight:900;">03</div>
+            <div style="font-family:var(--font-display);font-size:0.75rem;color:var(--neon-green);letter-spacing:1px;margin:0.5rem 0;">迭代開發</div>
+            <div style="font-size:0.75rem;color:var(--text-secondary);">分階段交付、定期 Demo 與需求校準</div>
+          </div>
+          <div style="flex:1;min-width:150px;padding:1.5rem;text-align:center;">
+            <div style="font-family:var(--font-display);font-size:1.5rem;color:rgba(0,255,136,0.2);font-weight:900;">04</div>
+            <div style="font-family:var(--font-display);font-size:0.75rem;color:var(--neon-green);letter-spacing:1px;margin:0.5rem 0;">驗收上線</div>
+            <div style="font-size:0.75rem;color:var(--text-secondary);">現場安裝測試、文件移交與技術支援</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="reveal" style="text-align:center;margin-top:3rem;">
+        <a href="contact.html" class="hero-cta">▸ 立即洽談需求</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Mars — Industrial Automation & AI Vision. Built with precision.</p>
+</footer>
+
+<script src="shared.js"></script>
+</body>
+</html>

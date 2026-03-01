@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聯絡洽談 | Mars — C# 設備軟體專家</title>
+<meta name="description" content="有設備軟體開發需求？歡迎透過表單或 Email 聯繫。">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">MARS<span>Industrial Automation & AI Vision</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="tech.html">技術能力</a></li>
+      <li><a href="services.html">服務項目</a></li>
+      <li><a href="about.html">關於我</a></li>
+      <li><a href="contact.html" class="active">聯絡</a></li>
+    </ul>
+    <button class="nav-hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main class="page page-enter">
+  <section>
+    <div class="section-inner">
+      <div class="section-tag reveal">// GET IN TOUCH</div>
+      <h2 class="section-title reveal">聯絡洽談</h2>
+      <p class="section-subtitle reveal">有設備軟體開發需求？歡迎透過表單或 Email 聯繫。</p>
+
+      <div class="contact-grid reveal">
+        <div class="contact-info">
+          <h3>合作洽談</h3>
+          <p>
+            無論是新設備的軟體開發、既有設備的 SECS/GEM 導入、還是 AI 視覺模組的整合需求，都歡迎來信討論。將在 24 小時內回覆您的需求。
+          </p>
+          <a href="mailto:nm93301101@gmail.com" class="contact-email">
+            ✉ nm93301101@gmail.com
+          </a>
+
+          <!-- Quick Info Cards -->
+          <div style="margin-top:2.5rem;display:flex;flex-direction:column;gap:1rem;">
+            <div style="padding:1rem;background:var(--graphite);border:1px solid var(--border-color);border-radius:6px;">
+              <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--neon-green);letter-spacing:1px;margin-bottom:0.3rem;">RESPONSE TIME</div>
+              <div style="font-size:0.85rem;color:var(--text-secondary);">24 小時內回覆</div>
+            </div>
+            <div style="padding:1rem;background:var(--graphite);border:1px solid var(--border-color);border-radius:6px;">
+              <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--neon-green);letter-spacing:1px;margin-bottom:0.3rem;">SERVICE AREA</div>
+              <div style="font-size:0.85rem;color:var(--text-secondary);">台灣全區 / 遠端支援</div>
+            </div>
+            <div style="padding:1rem;background:var(--graphite);border:1px solid var(--border-color);border-radius:6px;">
+              <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--neon-green);letter-spacing:1px;margin-bottom:0.3rem;">CONSULTATION</div>
+              <div style="font-size:0.85rem;color:var(--text-secondary);">初次諮詢免費</div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" action="https://formspree.io/f/mqedoqyb" method="POST" id="contactForm">
+          <div class="form-group">
+            <label>您的姓名 / NAME</label>
+            <input type="text" name="name" required placeholder="請輸入姓名">
+          </div>
+          <div class="form-group">
+            <label>公司名稱 / COMPANY</label>
+            <input type="text" name="company" placeholder="請輸入公司名稱（選填）">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" required placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>需求類型 / SERVICE TYPE</label>
+            <select name="service" required>
+              <option value="">請選擇...</option>
+              <option value="comm">SECS/GEM 通訊開發</option>
+              <option value="hmi">HMI 介面升級</option>
+              <option value="ai">AI 視覺導入</option>
+              <option value="legacy">Legacy 設備轉型</option>
+              <option value="other">其他</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>預算範圍 / BUDGET RANGE</label>
+            <select name="budget">
+              <option value="">請選擇（選填）...</option>
+              <option value="small">< 30 萬</option>
+              <option value="medium">30 — 80 萬</option>
+              <option value="large">80 — 150 萬</option>
+              <option value="enterprise">> 150 萬</option>
+              <option value="discuss">面議</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>需求描述 / DESCRIPTION</label>
+            <textarea name="message" required placeholder="請簡述您的需求，例如：設備類型、功能規格、預期時程..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">▸ 送出需求</button>
+          <div id="formMessage" style="font-family:var(--font-mono);font-size:0.75rem;text-align:center;display:none;padding:0.5rem;border-radius:4px;"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Mars — Industrial Automation & AI Vision. Built with precision.</p>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+// Simple form submission feedback
+const form = document.getElementById('contactForm');
+if (form) {
+  form.addEventListener('submit', function(e) {
+    // If using Formspree, let it handle; otherwise show a message
+    const msg = document.getElementById('formMessage');
+    if (msg) {
+      msg.style.display = 'block';
+      msg.style.color = 'var(--neon-green)';
+      msg.style.background = 'rgba(0,255,136,0.1)';
+      msg.style.border = '1px solid rgba(0,255,136,0.3)';
+      msg.textContent = '需求已送出，感謝您的聯繫！';
+    }
+  });
+}
+</script>
+</body>
+</html>

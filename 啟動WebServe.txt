@@ -1,0 +1,8 @@
+# 進入專案資料夾
+cd portfolio
+
+# 安裝輕量伺服器（只需執行一次）
+npm install -g serve
+
+# 啟動伺服器
+serve .

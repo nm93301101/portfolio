@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>關於我 | Mars — C# 設備軟體專家</title>
+<meta name="description" content="8 年工業自動化軟體開發經驗，專注半導體設備軟體領域。">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">MARS<span>Industrial Automation & AI Vision</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="tech.html">技術能力</a></li>
+      <li><a href="services.html">服務項目</a></li>
+      <li><a href="about.html" class="active">關於我</a></li>
+      <li><a href="contact.html">聯絡</a></li>
+    </ul>
+    <button class="nav-hamburger" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main class="page page-enter">
+  <section>
+    <div class="section-inner">
+      <div class="section-tag reveal">// ABOUT ME</div>
+      <h2 class="section-title reveal">關於我</h2>
+
+      <div class="about-grid reveal">
+        <div class="about-avatar">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="35" r="18" stroke="rgba(0,255,136,0.4)" stroke-width="2"/>
+            <path d="M20 85 C20 60 80 60 80 85" stroke="rgba(0,255,136,0.4)" stroke-width="2" fill="rgba(0,255,136,0.05)"/>
+            <circle cx="50" cy="35" r="3" fill="rgba(0,255,136,0.3)"/>
+            <line x1="35" y1="30" x2="42" y2="30" stroke="rgba(0,255,136,0.4)" stroke-width="1.5"/>
+            <line x1="58" y1="30" x2="65" y2="30" stroke="rgba(0,255,136,0.4)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="about-info">
+          <h3>Mars</h3>
+          <div class="about-role">C# Equipment Software Engineer / Industrial Automation</div>
+          <p class="about-bio">
+            擁有 8 年工業自動化軟體開發經驗，專注於半導體設備軟體領域。從系統整合商到設備製造商，累積了豐富的跨產業實戰經歷。擅長以 C# 技術棧串接設備底層控制與上層智慧通訊，熟悉 SECS/GEM 國際標準與 AI 視覺整合。致力於填補傳統工控軟體與現代 AI 技術之間的斷層，協助客戶實現設備智慧化升級。
+          </p>
+          <div class="about-timeline">
+            <div class="timeline-item">
+              <div class="timeline-years">4 yr</div>
+              <div class="timeline-label">系統整合商</div>
+              <div class="timeline-desc">CIM 系統開發、設備聯網、資料採集與分析平台建置</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-years">4 yr</div>
+              <div class="timeline-label">半導體設備商</div>
+              <div class="timeline-desc">設備 HMI 開發、SECS/GEM 導入、AI 視覺模組整合</div>
+            </div>
+          </div>
+
+          <div class="skills-section">
+            <div class="skill-row">
+              <span class="skill-name">C# / .NET</span>
+              <div class="skill-bar"><div class="skill-fill" data-width="95%"></div></div>
+            </div>
+            <div class="skill-row">
+              <span class="skill-name">WPF / HMI</span>
+              <div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div>
+            </div>
+            <div class="skill-row">
+              <span class="skill-name">SECS/GEM</span>
+              <div class="skill-bar"><div class="skill-fill" data-width="88%"></div></div>
+            </div>
+            <div class="skill-row">
+              <span class="skill-name">YOLO / AI Vision</span>
+              <div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div>
+            </div>
+            <div class="skill-row">
+              <span class="skill-name">PLC / Motion</span>
+              <div class="skill-bar"><div class="skill-fill" data-width="82%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Career Journey -->
+      <div class="arch-diagram reveal" style="margin-top:3rem;">
+        <h3>職涯旅程 — CAREER JOURNEY</h3>
+        <div style="position:relative;padding-left:2rem;">
+          <!-- Timeline line -->
+          <div style="position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--neon-green),var(--neon-blue));opacity:0.3;"></div>
+
+          <div style="position:relative;padding:1.2rem 0 1.2rem 2rem;">
+            <div style="position:absolute;left:-6px;top:1.5rem;width:14px;height:14px;border-radius:50%;background:var(--navy);border:2px solid var(--neon-green);box-shadow:var(--glow-green);"></div>
+            <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--neon-green);letter-spacing:1px;">2018 — 2022</div>
+            <div style="font-family:var(--font-display);font-size:0.85rem;color:var(--text-primary);margin:0.3rem 0;letter-spacing:1px;">系統整合商 — CIM 軟體工程師</div>
+            <div style="font-size:0.8rem;color:var(--text-secondary);line-height:1.7;">負責 CIM (Computer Integrated Manufacturing) 系統的開發與維護。設計設備聯網架構，建置即時資料採集平台。期間深入理解半導體廠的生產流程與資訊系統架構。</div>
+          </div>
+
+          <div style="position:relative;padding:1.2rem 0 1.2rem 2rem;">
+            <div style="position:absolute;left:-6px;top:1.5rem;width:14px;height:14px;border-radius:50%;background:var(--navy);border:2px solid var(--neon-blue);box-shadow:var(--glow-blue);"></div>
+            <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--neon-blue);letter-spacing:1px;">2022 — PRESENT</div>
+            <div style="font-family:var(--font-display);font-size:0.85rem;color:var(--text-primary);margin:0.3rem 0;letter-spacing:1px;">半導體設備商 — 設備軟體工程師</div>
+            <div style="font-size:0.8rem;color:var(--text-secondary);line-height:1.7;">轉至設備端，負責 EFEM、Load Port 等前端模組的軟體開發。主導 SECS/GEM 通訊模組導入、WPF HMI 介面設計，以及 YOLO AI 視覺模組（OCR / Slot Mapping）的整合。</div>
+          </div>
+
+          <div style="position:relative;padding:1.2rem 0 1.2rem 2rem;">
+            <div style="position:absolute;left:-6px;top:1.5rem;width:14px;height:14px;border-radius:50%;background:var(--navy);border:2px solid var(--accent-cyan);box-shadow:0 0 20px rgba(0,229,255,0.3);"></div>
+            <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-cyan);letter-spacing:1px;">NEXT CHAPTER</div>
+            <div style="font-family:var(--font-display);font-size:0.85rem;color:var(--text-primary);margin:0.3rem 0;letter-spacing:1px;">獨立接案 — 設備軟體顧問</div>
+            <div style="font-size:0.8rem;color:var(--text-secondary);line-height:1.7;">結合兩端經驗，以獨立顧問身份提供 C# 設備軟體開發、SECS/GEM 導入與 AI 視覺整合的專業服務。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="reveal" style="text-align:center;margin-top:3rem;">
+        <a href="contact.html" class="hero-cta">▸ 一起合作</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Mars — Industrial Automation & AI Vision. Built with precision.</p>
+</footer>
+
+<script src="shared.js"></script>
+</body>
+</html>

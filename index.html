@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mars | 工業自動化 & AI 視覺 — C# 設備軟體專家</title>
+<meta name="description" content="專注 C# 設備軟體開發，連結工廠底層控制與上層智慧通訊。SECS/GEM、HMI、YOLO AI 視覺整合。">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">MARS<span>Industrial Automation & AI Vision</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">首頁</a></li>
+      <li><a href="tech.html">技術能力</a></li>
+      <li><a href="services.html">服務項目</a></li>
+      <li><a href="about.html">關於我</a></li>
+      <li><a href="contact.html">聯絡</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main class="page page-enter">
+  <section class="hero-section">
+    <div class="section-inner">
+      <div class="hero-content">
+        <div class="hero-text reveal">
+          <h1>
+            專注 <span class="highlight">C# 設備軟體</span> 開發<br>
+            連結底層控制與<br>
+            <span class="sub-highlight">上層智慧通訊</span>
+          </h1>
+          <p class="hero-slogan">
+            填補傳統 PLC 軟體與現代 AI 視覺、大數據通訊之間的斷層。<br>
+            從 SECS/GEM 標準通訊到 YOLO 瑕疵檢測，提供完整的設備軟體解決方案。
+          </p>
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-num" data-count="8">0</div>
+              <div class="hero-stat-label">年產業經驗</div>
+            </div>
+            <div>
+              <div class="hero-stat-num" data-count="50">0</div>
+              <div class="hero-stat-label">+ 設備整合專案</div>
+            </div>
+            <div>
+              <div class="hero-stat-num" data-count="3">0</div>
+              <div class="hero-stat-label">核心技術領域</div>
+            </div>
+          </div>
+          <a href="contact.html" class="hero-cta">▸ 聯絡洽談專案</a>
+        </div>
+
+        <!-- EFEM Demo -->
+        <div class="efem-demo-container reveal reveal-delay-2">
+          <div class="efem-header">
+            <div class="efem-title">◆ EFEM CONTROL PANEL v2.4</div>
+            <div class="efem-controls">
+              <button class="efem-btn active" id="btnAuto" onclick="setMode('auto')">AUTO</button>
+              <button class="efem-btn" id="btnManual" onclick="setMode('manual')">MANUAL</button>
+            </div>
+          </div>
+          <div class="efem-body">
+            <div class="efem-panel efem-layout">
+              <div class="efem-panel-title">EFEM LAYOUT — 2-PORT</div>
+              <svg class="efem-svg" viewBox="0 0 400 260" id="efemSvg">
+                <defs>
+                  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,255,136,0.05)" stroke-width="0.5"/>
+                  </pattern>
+                </defs>
+                <rect width="400" height="260" fill="url(#grid)"/>
+                <rect x="10" y="20" width="80" height="100" rx="4" fill="rgba(0,170,255,0.08)" stroke="rgba(0,170,255,0.4)" stroke-width="1.5" id="lp1"/>
+                <text x="50" y="14" text-anchor="middle" fill="#00aaff" font-family="Orbitron" font-size="8" letter-spacing="1">LOAD PORT 1</text>
+                <rect x="20" y="30" width="60" height="80" rx="3" fill="rgba(0,170,255,0.05)" stroke="rgba(0,170,255,0.2)" stroke-width="1"/>
+                <g id="foup1Slots"></g>
+                <rect x="10" y="140" width="80" height="100" rx="4" fill="rgba(0,170,255,0.08)" stroke="rgba(0,170,255,0.4)" stroke-width="1.5" id="lp2"/>
+                <text x="50" y="134" text-anchor="middle" fill="#00aaff" font-family="Orbitron" font-size="8" letter-spacing="1">LOAD PORT 2</text>
+                <rect x="20" y="150" width="60" height="80" rx="3" fill="rgba(0,170,255,0.05)" stroke="rgba(0,170,255,0.2)" stroke-width="1"/>
+                <circle cx="200" cy="130" r="35" fill="rgba(0,255,136,0.05)" stroke="rgba(0,255,136,0.3)" stroke-width="1.5" id="robotBase"/>
+                <text x="200" y="126" text-anchor="middle" fill="#00ff88" font-family="Orbitron" font-size="8" font-weight="700">ROBOT</text>
+                <text x="200" y="138" text-anchor="middle" fill="#8899aa" font-family="JetBrains Mono" font-size="7" id="robotStatus">IDLE</text>
+                <line x1="200" y1="130" x2="200" y2="130" stroke="rgba(0,255,136,0.6)" stroke-width="2" id="robotArm" stroke-linecap="round"/>
+                <circle cx="200" cy="130" r="8" fill="rgba(0,255,136,0.3)" stroke="rgba(0,255,136,0.6)" stroke-width="1" id="waferOnArm" opacity="0"/>
+                <rect x="300" y="40" width="80" height="60" rx="4" fill="rgba(0,229,255,0.08)" stroke="rgba(0,229,255,0.4)" stroke-width="1.5" id="aligner"/>
+                <text x="340" y="65" text-anchor="middle" fill="#00e5ff" font-family="Orbitron" font-size="8" font-weight="700">ALIGNER</text>
+                <text x="340" y="80" text-anchor="middle" fill="#8899aa" font-family="JetBrains Mono" font-size="7" id="alignerStatus">READY</text>
+                <circle cx="340" cy="55" r="0" fill="rgba(0,229,255,0.3)" stroke="rgba(0,229,255,0.5)" stroke-width="1" id="alignerWafer"/>
+                <rect x="300" y="150" width="80" height="60" rx="4" fill="rgba(255,200,0,0.08)" stroke="rgba(255,200,0,0.4)" stroke-width="1.5" id="chamber"/>
+                <text x="340" y="175" text-anchor="middle" fill="#ffc800" font-family="Orbitron" font-size="7" font-weight="700">PROCESS</text>
+                <text x="340" y="190" text-anchor="middle" fill="#8899aa" font-family="JetBrains Mono" font-size="7" id="chamberStatus">STANDBY</text>
+                <line x1="90" y1="70" x2="165" y2="115" stroke="rgba(0,170,255,0.15)" stroke-width="1" stroke-dasharray="4,4"/>
+                <line x1="90" y1="190" x2="165" y2="145" stroke="rgba(0,170,255,0.15)" stroke-width="1" stroke-dasharray="4,4"/>
+                <line x1="235" y1="115" x2="300" y2="70" stroke="rgba(0,229,255,0.15)" stroke-width="1" stroke-dasharray="4,4"/>
+                <line x1="235" y1="150" x2="300" y2="180" stroke="rgba(255,200,0,0.15)" stroke-width="1" stroke-dasharray="4,4"/>
+              </svg>
+              <div class="ocr-result" id="ocrResult">
+                <div class="ocr-label">AI OCR RESULT</div>
+                <div class="ocr-value" id="ocrValue">—</div>
+                <div class="ocr-conf" id="ocrConf"></div>
+              </div>
+            </div>
+            <div class="efem-panel state-panel">
+              <div class="efem-panel-title">SECS/GEM STATE MACHINE</div>
+              <div class="state-row"><span class="state-label">Comm State</span><span class="state-value green" id="commState">COMMUNICATING</span></div>
+              <div class="state-row"><span class="state-label">Control State</span><span class="state-value blue" id="controlState">ONLINE-REMOTE</span></div>
+              <div class="state-row"><span class="state-label">Process State</span><span class="state-value yellow" id="processState">IDLE</span></div>
+              <div class="state-row"><span class="state-label">Robot</span><span class="state-value green" id="robotState">IDLE</span></div>
+              <div class="state-row"><span class="state-label">Aligner</span><span class="state-value green" id="alignerState">READY</span></div>
+              <div class="state-row" style="margin-top:0.8rem;padding-top:0.8rem;border-top:1px solid rgba(0,255,136,0.1);">
+                <span class="state-label">Last SECS Msg</span>
+                <span style="font-family:var(--font-mono);font-size:0.6rem;color:var(--neon-blue)" id="lastSecs">S1F1 Are You There</span>
+              </div>
+              <div style="margin-top:1rem;">
+                <div class="efem-panel-title">WAFER MAP — LP1 (FOUP)</div>
+                <div class="wafer-map-grid" id="waferMap"></div>
+                <div style="display:flex;gap:0.8rem;margin-top:0.5rem;">
+                  <span style="font-family:var(--font-mono);font-size:0.5rem;color:var(--neon-green);">■ PRESENT</span>
+                  <span style="font-family:var(--font-mono);font-size:0.5rem;color:var(--text-muted);">■ EMPTY</span>
+                  <span style="font-family:var(--font-mono);font-size:0.5rem;color:#ffc800;">■ CROSS-SLOT</span>
+                </div>
+              </div>
+            </div>
+            <div class="efem-panel efem-log" id="efemLog"></div>
+          </div>
+          <div id="manualControls" class="manual-controls" style="display:none;">
+            <button class="efem-btn" onclick="manualAction('scan')">SCAN LP1</button>
+            <button class="efem-btn" onclick="manualAction('pick')">PICK WAFER</button>
+            <button class="efem-btn" onclick="manualAction('align')">ALIGN</button>
+            <button class="efem-btn" onclick="manualAction('ocr')">OCR READ</button>
+            <button class="efem-btn" onclick="manualAction('place')">PLACE WAFER</button>
+            <button class="efem-btn" onclick="manualAction('process')">PROCESS</button>
+            <button class="efem-btn" onclick="manualAction('reset')">RESET</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Mars — Industrial Automation & AI Vision. Built with precision.</p>
+</footer>
+
+<script src="shared.js"></script>
+<script src="efem.js"></script>
+<script>window.addEventListener('DOMContentLoaded', () => { EFEM.init(); });</script>
+</body>
+</html>
